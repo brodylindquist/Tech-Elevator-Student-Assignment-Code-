@@ -17,7 +17,7 @@ public class Exercise03_Shirts {
     buildOrder() → ['S', 'S', 'S', 'M', 'M', 'L']
      */
     public char[] buildOrder() {
-        return new char[] {};    
+        return new char[] {'S', 'S', 'S', 'M', 'M', 'L'};
     }
 
     /*
@@ -36,8 +36,13 @@ public class Exercise03_Shirts {
     buildBulkOrder(4) → ['S', 'M', 'L', 'S']
     buildBulkOrder(0) → []
      */
-    public char[] buildBulkOrder(int numberOfShirts) { 
-        return new char[] {};    
+    public char[] buildBulkOrder(int numberOfShirts) {
+        char[] shirtsOutput = new char[numberOfShirts];
+        char[] shirtsOrder = new char[] {'S','M','L'};
+        for (int i=0; i<numberOfShirts; i++){
+            shirtsOutput[i] = shirtsOrder[i%3];
+        }
+        return shirtsOutput;
     }
 
     /*
@@ -54,6 +59,12 @@ public class Exercise03_Shirts {
     placeRequest([]) → false
      */
     public boolean placeRequest(char[] order) {
-        return false; 
+        boolean result = false;
+        for (int i = 0; i<order.length; i++){
+            if (order[i] == 'S'){
+                result = true;
+            }
+        }
+        return result;
     }
 }

@@ -24,7 +24,7 @@ public class Exercise05_AcceptPackage {
     acceptPackage(50) ➔ false
      */
     public boolean acceptPackage(int weightPounds) {
-        return false;
+        return weightPounds <= 40;
     }
 
     /*
@@ -41,7 +41,7 @@ public class Exercise05_AcceptPackage {
     acceptPackage(50, 36, 24, 12) ➔ false
      */
     public boolean acceptPackage(int weightPounds, int lengthInches, int widthInches, int heightInches) {
-        return false;
+        return weightPounds <= 40 && lengthInches*widthInches*heightInches <= 10368;
     }
 
     /*
@@ -64,6 +64,7 @@ public class Exercise05_AcceptPackage {
 	acceptPackage(50, 66, 10, 10, true) ➔ false (rejects package because weight is over 40 pounds, the surcharge does not apply to weight)
      */
     public boolean acceptPackage(int weightPounds, int lengthInches, int widthInches, int heightInches, boolean isSurchargePaid) {
-        return false;
+        boolean surchargeRequired = lengthInches > 66 || widthInches > 66 || heightInches > 66;
+        return weightPounds <= 40 && lengthInches*widthInches*heightInches <= 10368 && (!surchargeRequired || isSurchargePaid);
     }
 }

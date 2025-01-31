@@ -1,5 +1,7 @@
 package com.techelevator;
 
+//import java.lang.classfile.instruction.NewObjectInstruction;  this line broke at the "instruction" bit
+
 public class Exercise04_HotelReservation {
 
     /*
@@ -26,7 +28,7 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3) ➔ 269.97
      */
     public double calculateStayTotal(int numberOfNights) {
-        return 0.0;
+        return numberOfNights >= 3 ? numberOfNights*DISCOUNT_RATE : numberOfNights* DAILY_RATE;
     }
 
     /*
@@ -41,7 +43,8 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3, true) ➔ 344.97
      */
     public double calculateStayTotal(int numOfTotalNights, boolean includesParking) {
-        return 0.0;
+        double cost = numOfTotalNights >= 3 ? numOfTotalNights*DISCOUNT_RATE : numOfTotalNights*DAILY_RATE;
+        return includesParking ? cost + PARKING_RATE*numOfTotalNights : cost;
     }
 
     /*
@@ -61,6 +64,8 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3, true, true) ➔ 364.97
      */
     public double calculateStayTotal(int numOfTotalNights, boolean includesParking, boolean includesLateCheckout) {
-        return 0.0;
+        double cost = numOfTotalNights >= 3 ? numOfTotalNights*DISCOUNT_RATE : numOfTotalNights*DAILY_RATE;
+        cost = includesParking ? cost + PARKING_RATE*numOfTotalNights : cost;
+        return includesLateCheckout ? cost + 20 : cost;
     }
 }
