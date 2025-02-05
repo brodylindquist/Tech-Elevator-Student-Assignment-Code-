@@ -1,6 +1,7 @@
 package com.techelevator;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class Exercises {
@@ -22,7 +23,18 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, String> animalGroupName() {
-		return null;
+		Map<String, String> result = new HashMap<>();
+		result.put("rhino", "crash");
+		result.put("giraffe", "tower");
+		result.put("elephant", "herd");
+		result.put("lion", "pride");
+		result.put("crow", "murder");
+		result.put("pigeon", "kit");
+		result.put("flamingo", "pat");
+		result.put("deer", "herd");
+		result.put("dog", "pack");
+		result.put("crocodile", "float");
+		return result;
 	}
 
 	/*
@@ -47,7 +59,14 @@ public class Exercises {
 	 *
 	 */
 	public double isItOnSale(Map<String, Double> itemsOnSale, String itemNumber) {
-		return -1.0;
+		if (itemNumber == null || itemNumber.equals("")){
+			return 0.0;
+		}
+		itemNumber = itemNumber.toUpperCase();
+		if (itemsOnSale.containsKey(itemNumber)){
+			return itemsOnSale.get(itemNumber);
+		}
+		return 0.0;
 	}
 
 	/*
@@ -63,7 +82,11 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> robPeterToPayPaul(Map<String, Integer> peterPaul) {
-		return null;
+		if (peterPaul.get("Peter")>0 && peterPaul.get("Paul")<1000){
+			peterPaul.put("Paul", peterPaul.get("Peter")/2 + peterPaul.get("Paul"));
+			peterPaul.put("Peter", peterPaul.get("Peter")-peterPaul.get("Peter")/2);
+		}
+		return peterPaul;
 	}
 
 	/*
@@ -76,7 +99,12 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> peterPaulPartnership(Map<String, Integer> peterPaul) {
-		return null;
+		if (peterPaul.get("Peter")>=5000 && peterPaul.get("Paul")>=10000){
+			peterPaul.put("Partnership", (peterPaul.get("Peter")+peterPaul.get("Paul"))/4);
+			peterPaul.put("Peter", peterPaul.get("Peter")/4*3);
+			peterPaul.put("Paul", peterPaul.get("Paul")/4*3);
+		}
+		return peterPaul;
 	}
 
 	/*
@@ -91,7 +119,11 @@ public class Exercises {
 	 * beginningAndEnding(["muddy", "good", "moat", "good", "night"]) → {"g": "d", "m": "t", "n": "t"}
 	 */
 	public Map<String, String> beginningAndEnding(String[] words) {
-		return null;
+		Map<String, String> result = new HashMap<>();
+		for (String word : words){
+			result.put(word.substring(0,1), word.substring(word.length()-1));
+		}
+		return result;
 	}
 
 	/*
@@ -107,7 +139,11 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> wordCount(String[] words) {
-		return null;
+		Map<String, Integer> result = new HashMap<>();
+		for (String word : words){
+			result.put(word, result.containsKey(word) ? result.get(word)+1 : 1);
+		}
+		return result;
 	}
 
 	/*
@@ -122,7 +158,11 @@ public class Exercises {
 	 *
 	 */
 	public Map<Integer, Integer> integerCount(int[] ints) {
-		return null;
+		Map<Integer, Integer> result = new HashMap<>();
+		for (int num : ints){
+			result.put(num, result.containsKey(num) ? result.get(num)+1 : 1);
+		}
+		return result;
 	}
 
 	/*
@@ -135,7 +175,11 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Boolean> wordMultiple(String[] words) {
-		return null;
+		Map<String, Boolean> result = new HashMap<>();
+		for (String word : words){
+			result.put(word, result.containsKey(word) ? true : false);
+		}
+		return result;
 	}
 
 	/*
@@ -148,9 +192,14 @@ public class Exercises {
 	 * 	 → {"SKU1": 100, "SKU2": 64, "SKU3": 44, "SKU4": 5}
 	 *
 	 */
-	public Map<String, Integer> consolidateInventory(Map<String, Integer> mainWarehouse,
-			Map<String, Integer> remoteWarehouse) {
-		return null;
+	public Map<String, Integer> consolidateInventory(Map<String, Integer> mainWH,
+													 Map<String, Integer> remoteWH) {
+		Map<String, Integer> result = new HashMap<>();
+		result.putAll(mainWH);
+		for (Map.Entry<String, Integer> item : remoteWH.entrySet()){
+			result.put(item.getKey(), result.containsKey(item.getKey()) ? result.get(item.getKey())+item.getValue() : item.getValue());
+		}
+		return result;
 	}
 
 	/*
@@ -169,7 +218,15 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> last2Revisited(String[] words) {
-		return null;
+		Map<String, Integer> result = new HashMap<>();
+		for (String word : words){
+			int counter = 0;
+			for (int i=0; i<word.length()-2; i++){
+				counter = word.endsWith(word.substring(i,i+2)) ? counter+1 : counter;
+			}
+			result.put(word, counter);
+		}
+		return result;
 	}
 
 }
