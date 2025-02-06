@@ -2,6 +2,8 @@ package com.techelevator;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
+
 
 public class Exercises {
 
@@ -16,7 +18,11 @@ public class Exercises {
 	 array2List( {"Left", "Right", "Forward", "Back"} )  ->  ["Left", "Right", "Forward", "Back"]
 	 */
 	public List<String> array2List(String[] stringArray) {
-		return null;
+		List<String> result = new ArrayList<>();
+		for (String value : stringArray){
+			result.add(value);
+		}
+		return result;
 	}
 
 	/*
@@ -26,7 +32,11 @@ public class Exercises {
 	 list2Array( ["Left", "Right", "Forward", "Back"] )  ->  {"Left", "Right", "Forward", "Back"}
 	 */
 	public String[] list2Array(List<String> stringList) {
-		return null;
+		String[] result = new String[stringList.size()];
+		for (int i=0; i<stringList.size(); i++){
+			result[i] = stringList.get(i);
+		}
+		return result;
 	}
 
 	/*
@@ -37,7 +47,14 @@ public class Exercises {
 	 no4LetterWords( {"Jack", "Jill", "Jane", "John", "Jim"} )  ->  ["Jim"]
 	 */
 	public List<String> no4LetterWords(String[] stringArray) {
-		return null;
+		List<String> result = new ArrayList<>();
+        Collections.addAll(result, stringArray);
+		for (String value : stringArray){
+			if (value.length()==4){
+				result.remove(value);
+			}
+		}
+		return result;
 	}
 
 	/*
@@ -47,7 +64,11 @@ public class Exercises {
 	 arrayInt2ListDouble( {84, 99, 3285, 13, 877} ) -> [42, 49.5, 1642.5, 6.5, 438.5]
 	 */
 	public List<Double> arrayInt2ListDouble(int[] intArray) {
-		return null;
+		List<Double> result = new ArrayList<>();
+		for (int num : intArray){
+			result.add(num/2.0);
+		}
+		return result;
 	}
 
 	/*
@@ -57,7 +78,11 @@ public class Exercises {
 	 findLargest( [-2, -6, -8] ) -> -2
 	 */
 	public Integer findLargest(List<Integer> integerList) {
-		return null;
+		int largest = integerList.get(0);
+		for (int num : integerList){
+			largest = num>largest ? num : largest;
+		}
+		return largest;
 	}
 
 	/*
@@ -67,7 +92,13 @@ public class Exercises {
 	 oddOnly( {734, 233, 782, 811, 3, 9999} ) -> [233, 811, 3, 9999]
 	 */
 	public List<Integer> oddOnly(Integer[] integerArray) {
-		return null;
+		List<Integer> result = new ArrayList<>();
+		for (int num : integerArray){
+			if (num%2!=0){
+				result.add(num);
+			}
+		}
+		return result;
 	}
 
 	/*
@@ -78,7 +109,10 @@ public class Exercises {
 	 foundIntTwice( [9, 9, 44, 2, 88, 9], 9) -> true
 	 */
 	public boolean foundIntTwice(List<Integer> integerList, int intToFind) {
-		return false;
+		if (integerList.contains(intToFind)){
+			integerList.remove(integerList.indexOf(intToFind));
+		}
+		return integerList.contains(intToFind);
 	}
 
 	/*
@@ -94,7 +128,21 @@ public class Exercises {
 	HINT: To convert an Integer x to a String, you can use x.toString() in your code. For example, if x = 1, then x.toString() returns "1."
 	 */
 	public List<String> fizzBuzzList(Integer[] integerArray) {
-		return null;
+		List<String> result = new ArrayList<>();
+		for (int num : integerArray){
+			String newListItem = "";
+			if (num%3==0){
+				newListItem += "Fizz";
+			}
+			if (num%5==0){
+				newListItem += "Buzz";
+			}
+			if (newListItem.equals("")){
+				newListItem = String.valueOf(num);
+			}
+			result.add(newListItem);
+		}
+		return result;
 	}
 
 	/*
@@ -107,7 +155,15 @@ public class Exercises {
      interleaveLists( [1, 2, 5, 8, 10], [4, 5, 6] )  ->  [1, 4, 2, 5, 5, 6, 8, 10]
 	 */
 	public List<Integer> interleaveLists(List<Integer> listOne, List<Integer> listTwo) {
-		return null;
+		List<Integer> result = new ArrayList<>();
+		for (int i=0; i<(Math.min(listOne.size(), listTwo.size())); i++){
+			result.add(listOne.get(i));
+			result.add(listTwo.get(i));
+		}
+		for (int i=Math.min(listOne.size(),listTwo.size()); i<(Math.max(listOne.size(), listTwo.size())); i++){
+			result.add(listOne.size()>listTwo.size() ? listOne.get(i) : listTwo.get(i));
+		}
+		return result;
 	}
 
 }
