@@ -1,0 +1,41 @@
+Bug 1
+-----
+Class where bug was found:
+Description of bug root cause:
+Description of how bug was fixed:
+Description of test added to catch bug:
+
+Bug 2
+-----
+Class where bug was found:
+Description of bug root cause:
+Description of how bug was fixed:
+Description of test added to catch bug:
+
+Bug 3
+-----
+Class where bug was found:
+Description of bug root cause:
+Description of how bug was fixed:
+Description of test added to catch bug:
+
+Bug 4
+-----
+Class where bug was found:
+Description of bug root cause:
+Description of how bug was fixed:
+Description of test added to catch bug:
+
+Bug 5
+-----
+Class where bug was found:
+Description of bug root cause:
+Description of how bug was fixed:
+Description of test added to catch bug:
+
+Bug 6
+-----
+Class where bug was found:
+Description of bug root cause:
+Description of how bug was fixed:
+Description of test added to catch bug:
