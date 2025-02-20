@@ -10,7 +10,7 @@ public class StringBits {
 		String result = "";
 		if (str != null) {
 			for (int i = 0; i < str.length(); i++) {
-				if (i % 2 == 1) {
+				if (i % 2 == 0) {
 					result += str.charAt(i);
 				}
 			}

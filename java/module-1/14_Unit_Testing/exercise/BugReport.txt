@@ -1,41 +1,41 @@
 Bug 1
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: CigarParty.java
+Description of bug root cause: hasMinimumCigars used > rather than >=
+Description of how bug was fixed: added =
+Description of test added to catch bug: haveParty(40, false) should return true
 
 Bug 2
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: cigarParty.java
+Description of bug root cause: hasMaximumCigars used < rather than <=
+Description of how bug was fixed: added =
+Description of test added to catch bug: haveParty(60, false) should return true
 
 Bug 3
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: FrontTimes.java
+Description of bug root cause: unnecessary -1 in for loop causing output to have one less repetition then intended
+Description of how bug was fixed: removed -1
+Description of test added to catch bug: generateString("Hello", 4) should return "HelHelHelHel"
 
 Bug 4
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: Lucky13.java
+Description of bug root cause: && instead of || causing false positives if input array had 1 xor 3
+Description of how bug was fixed: replace && with ||
+Description of test added to catch bug: getLucky(new int[]{1, 2, 3, 4}) should return false
 
 Bug 5
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: StringBits.java
+Description of bug root cause: program included all characters with an odd value rather than an even one
+Description of how bug was fixed: replaced i%2==1 with i%2==0
+Description of test added to catch bug: getBits("hello") should return "hlo"
 
 Bug 6
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: WordCount.java
+Description of bug root cause: program checked if the result map contains word as value rather than as key
+Description of how bug was fixed: replaced containsValue with containsKey
+Description of test added to catch bug: getCount({"Hello", "Hello", "World"}) should output {"Hello" : 2, "World" : 1}
