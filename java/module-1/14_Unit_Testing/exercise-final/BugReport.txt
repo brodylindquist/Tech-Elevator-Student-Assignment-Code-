@@ -1,0 +1,46 @@
+Bug 1
+-----
+Class where bug was found: CigarParty
+Description of bug root cause: the minimum and maximum cigars amounts for 40 and 60 are not included
+when determining a successful party.
+Description of how bug was fixed: Modified the comparison operators >, < to be inclusive >=, <=
+Description of test added to catch bug: Added test for 40 and 60 threshold amounts.
+
+Bug 2
+-----
+Class where bug was found: FrontTimes
+Description of bug root cause: There is one less iteration of the string to create n copies.
+Description of how bug was fixed: Adjusted the bounds of the loop from n - 1 to n.
+Description of test added to catch bug: Added test with a "n" argument greater than 0 and a non-empty string
+
+Bug 3
+-----
+Class where bug was found: Less20
+Description of bug root cause: Method references the instance variable n instead of the parameter n.
+Description of how bug was fixed: Changed code to use the method parameter by changing this.n to n.
+Description of test added to catch bug: Added test with a "n" argument greater than 0.
+
+Bug 4
+-----
+Class where bug was found: Lucky13
+Description of bug root cause: if condition checks array element is both a 1 and a 3
+when it should check if the element is either a 1 or a 3
+Description of how bug was fixed: Changed logical operator && to ||.
+Description of test added to catch bug: Added test with an array argument that contains a 1 (or a 3).
+
+Bug 5
+-----
+Class where bug was found: StringBits
+Description of bug root cause: if statement checks every other character starting from the second
+character and not the first character.
+Description of how bug was fixed: Changed the if statement to check for a remainder of 0, i % 2 == 0,
+instead of a remainder of 1.
+Description of test added to catch bug: Added test with string length greater than 0.
+
+Bug 6
+-----
+Class where bug was found: WordCount
+Description of bug root cause: The if statement checks if the word is not a value in the Map when it
+should check if the word is not a key in the Map before adding the word as a key with a value of 1.
+Description of how bug was fixed: Changed containsValue to containsKey.
+Description of test added to catch bug: Added a test with an array argument that contains duplicate strings.
