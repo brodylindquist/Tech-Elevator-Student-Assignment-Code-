@@ -2,3 +2,4 @@
 -- Expected answer is around 125,000,000
 -- (1 row)
 
+SELECT SUM(population) as south_population FROM state WHERE census_region = 'South';
