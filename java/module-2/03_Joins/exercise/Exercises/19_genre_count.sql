@@ -2,3 +2,8 @@
 -- Order the results from the highest movie count to the lowest.
 -- (19 rows, the highest expected count is around 400).
 
+SELECT g.genre_name, COUNT(*) as num_of_movies FROM genre g
+JOIN movie_genre mg ON mg.genre_id = g.genre_id
+JOIN movie m ON m.movie_id = mg.movie_id
+GROUP BY g.genre_name
+ORDER BY num_of_movies DESC;

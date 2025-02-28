@@ -3,3 +3,9 @@
 -- (59 rows)
 -- TIP: This one can be a little tricky. If you're off by one, look closer at each clause of your statement. There's something you can change to get a different result set.
 
+SELECT p.person_name, COUNT(m.movie_id) as num_of_movies FROM person p
+LEFT JOIN movie_actor ma ON ma.actor_id = p.person_id
+LEFT JOIN movie m ON m.movie_id = ma.movie_id
+WHERE p.person_name LIKE 'George %'
+GROUP BY p.person_id
+ORDER BY p.person_name;
