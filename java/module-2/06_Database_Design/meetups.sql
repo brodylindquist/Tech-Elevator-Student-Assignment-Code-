@@ -13,6 +13,7 @@ CREATE TABLE member (
     email varchar(80) NOT NULL,
     phone_number varchar(15),           -- using varchar instead of int to allow for dashes
     date_of_birth date NOT NULL,
+    reminders bool NOT NULL DEFAULT true,
 
     CONSTRAINT PK_member PRIMARY KEY (id_number)
 );
@@ -58,15 +59,15 @@ CREATE TABLE event_member (
 
 -- I hope you're ready because I'm not about to spend an hour typing out random names only for them to be boring
 
-INSERT INTO member (first_name, last_name, email, phone_number, date_of_birth) VALUES
-    ('Brody', 'Lindquist', 'brodylindquist@gmail.com', '801-628-6299', '2005-05-16'),
-    ('Person', 'Two', 'person2@genericdomain.org', '1234567890', '2000-01-01'),
-    ('Oombago', 'Tallahee', 'forgashundra@ritwanko.com', null, '1968-07-18'),
-    ('Lucifer', 'Morningstar', 'bigboss@hell.gov', '666', '6666-06-06'),
-    ('John', 'Doe', 'johndoe@gmail.com', '801-686-2371', '2025-03-04'),
-    ('Jane', 'DOe', 'janedoe@gmail.com', '801-686-2372', '2025-03-04'),
-    ('THE', 'CUBE', 'THECUBE@THECUBE.CUBE', '+1-843-2823', '9999-12-31'),
-    ('THE', 'SPHERE', 'THESPHERE@THESPHERE.SPHERE', '+1-843-774373', '1000-01-01');
+INSERT INTO member (first_name, last_name, email, phone_number, date_of_birth, reminders) VALUES
+    ('Brody', 'Lindquist', 'brodylindquist@gmail.com', '801-628-6299', '2005-05-16', true),
+    ('Person', 'Two', 'person2@genericdomain.org', '1234567890', '2000-01-01', default),
+    ('Oombago', 'Tallahee', 'forgashundra@ritwanko.com', null, '1968-07-18', true),
+    ('Lucifer', 'Morningstar', 'bigboss@hell.gov', '666', '6666-06-06', false),
+    ('John', 'Doe', 'johndoe@gmail.com', '801-686-2371', '2025-03-04', default),
+    ('Jane', 'Doe', 'janedoe@gmail.com', '801-686-2372', '2025-03-04', default),
+    ('THE', 'CUBE', 'THECUBE@THECUBE.CUBE', '+1-843-2823', '9999-12-31', true),
+    ('THE', 'SPHERE', 'THESPHERE@THESPHERE.SPHERE', '+1-843-774373', '1000-01-01', false);
 
 INSERT INTO interest_group (name) VALUES
     ('Book Club'),
