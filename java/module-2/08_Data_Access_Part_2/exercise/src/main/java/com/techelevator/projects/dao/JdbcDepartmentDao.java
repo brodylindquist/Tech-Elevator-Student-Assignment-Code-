@@ -25,47 +25,86 @@ public class JdbcDepartmentDao implements DepartmentDao {
 
 	@Override
 	public Department getDepartmentById(int id) {
-		Department department = null;
-		String sql = DEPARTMENT_SELECT +
-				" WHERE d.department_id=?";
+		try {
+			Department department = null;
+			String sql = DEPARTMENT_SELECT +
+					" WHERE d.department_id=?";
 
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
-		if (results.next()) {
-			department = mapRowToDepartment(results);
+			SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
+			if (results.next()) {
+				department = mapRowToDepartment(results);
+			}
+
+			return department;
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to connect to database", e);
 		}
-
-		return department;
 	}
 
 	@Override
 	public List<Department> getDepartments() {
-		List<Department> departments = new ArrayList<>();
-		String sql = DEPARTMENT_SELECT;
+		try {
+			List<Department> departments = new ArrayList<>();
+			String sql = DEPARTMENT_SELECT;
 
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
-		while (results.next()) {
-			departments.add(mapRowToDepartment(results));
+			SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
+			while (results.next()) {
+				departments.add(mapRowToDepartment(results));
+			}
+
+			return departments;
+		} catch (CannotGetJdbcConnectionException e){
+			throw new DaoException("Unable connect to database", e);
 		}
-		
-		return departments;
 	}
 
 	@Override
 	public Department createDepartment(Department department) {
-		throw new DaoException("createDepartment() not implemented");
+		try {
+			String sql = "INSERT INTO department (name) VALUES (?)";
+			jdbcTemplate.update(sql, department.getName());
+			sql = "SELECT * FROM department WHERE name LIKE ? LIMIT 1";
+			department = mapRowToDepartment(jdbcTemplate.queryForRowSet(sql, department.getName()));
+			return department;
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to access database", e);
+		} catch (DataIntegrityViolationException e) {
+			throw new DaoException("Data integrity violation", e);
+		}
 	}
 
 	@Override
 	public Department updateDepartment(Department department) {
-		throw new DaoException("updateDepartment() not implemented");
+		try {
+			String sql = "UPDATE department SET name = ? WHERE department_id = ?;";
+			jdbcTemplate.update(sql, department.getName(), department.getId());
+			return department;
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to access database", e);
+		} catch (DataIntegrityViolationException e){
+			throw new DaoException("Data integrity violation", e);
+		}
 	}
 
 	@Override
 	public int deleteDepartmentById(int id) {
-		throw new DaoException("updateDepartment() not implemented");
+		try{
+			String sql = "SELECT * FROM department WHERE department_id = ?";
+			int rows_affected = jdbcTemplate.queryForRowSet(sql, id).next() ? 1 : 0;
+			sql = "UPDATE employee SET department_id = 0 WHERE department_id = ?";
+			jdbcTemplate.update(sql, id);
+			sql = "DELETE FROM department WHERE department_id = ?";
+			jdbcTemplate.update(sql, id);
+			return rows_affected;
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to access database", e);
+		} catch (DataIntegrityViolationException e){
+			throw new DaoException("Data integrity violation", e);
+		}
 	}
 
 	private Department mapRowToDepartment(SqlRowSet results) {
+		results.next();		// I'm probably not supposed to mess with this function but personally I feel that this is much more useful
 		Department department = new Department();
 		department.setId(results.getInt("department_id"));
 		department.setName(results.getString("name"));
