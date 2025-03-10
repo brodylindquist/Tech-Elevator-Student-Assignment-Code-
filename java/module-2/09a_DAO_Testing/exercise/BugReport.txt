@@ -1,12 +1,12 @@
 Bug 1
 -----
-Test that demonstrates problem:
+Test that demonstrates problem: getTimesheetsByProjectId_with_valid_project_id_returns_list_of_timesheets_for_project()
 
-Expected output:
+Expected output: List of timesheets with project_id 1 (timesheets 1, 2, and 3)
 
-Actual output:
+Actual output: List of timesheets with employee_id 1 (timesheets 1 and 2)
 
-How did you fix this bug?
+How did you fix this bug? Replaced employee_id in the sql prompt with project_id
 
 
 Bug 2
