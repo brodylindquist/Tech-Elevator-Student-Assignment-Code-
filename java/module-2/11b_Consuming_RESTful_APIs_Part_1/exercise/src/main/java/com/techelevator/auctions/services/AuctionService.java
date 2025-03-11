@@ -3,30 +3,43 @@ package com.techelevator.auctions.services;
 import com.techelevator.auctions.model.Auction;
 import org.springframework.web.client.RestClient;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class AuctionService {
 
     public static String API_BASE_URL = "http://localhost:3000/auctions";
-    private RestClient restClient;
+    private RestClient restClient = RestClient.create(API_BASE_URL);
 
 
     public Auction[] getAllAuctions() {
-        // call api here
-        return null;
+        return restClient.get()
+                .retrieve()
+                .body(Auction[].class);
     }
 
     public Auction getAuction(int id) {
-        // call api here
-        return null;
+        Auction result = null;
+        for (Auction auction : this.getAllAuctions()){
+            if (auction.getId() == id){result = auction;}
+        }
+        return result;
     }
 
     public Auction[] getAuctionsMatchingTitle(String title) {
-        // call api here
-        return null;
+        List<Auction> result = new ArrayList<>();
+        for (Auction auction : this.getAllAuctions()){
+            if (auction.getTitle().equals(title)){result.add(auction);}
+        }
+        return result.toArray(new Auction[result.size()]);
     }
 
     public Auction[] getAuctionsAtOrBelowPrice(double price) {
-        // call api here
-        return null;
+        List<Auction> result = new ArrayList<>();
+        for (Auction auction : this.getAllAuctions()){
+            if (auction.getCurrentBid() <= price){result.add(auction);}
+        }
+        return result.toArray(new Auction[result.size()]);
     }
 
 }

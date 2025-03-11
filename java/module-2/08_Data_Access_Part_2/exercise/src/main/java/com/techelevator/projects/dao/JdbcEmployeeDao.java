@@ -155,12 +155,9 @@ public class JdbcEmployeeDao implements EmployeeDao {
 	@Override
 	public int deleteEmployeeById(int id) {
 		try {
-			String sql = "SELECT * FROM employee WHERE employee_id = ?";
-			int rowsAffected = jdbcTemplate.queryForRowSet(sql, id).next() ? 1 : 0;
-			sql = "DELETE FROM project_employee WHERE employee_id = ?; " +
+			String sql = "DELETE FROM project_employee WHERE employee_id = ?; " +
 				  "DELETE FROM employee WHERE employee_id = ?;";
-			jdbcTemplate.update(sql, id, id);
-			return rowsAffected;
+			return jdbcTemplate.update(sql, id, id);
 		} catch (CannotGetJdbcConnectionException e){
 			throw new DaoException("Cannot connect to database", e);
 		} catch (DataIntegrityViolationException e) {
