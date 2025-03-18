@@ -1,6 +1,7 @@
 package com.techelevator.auctions.services;
 
 import com.techelevator.auctions.model.Auction;
+import com.techelevator.auctions.model.TokenDto;
 import com.techelevator.util.BasicLogger;
 import org.springframework.http.*;
 import org.springframework.web.client.ResourceAccessException;
@@ -37,8 +38,11 @@ public class AuctionService {
 
         Auction auction = null;
         try {
-            // TODO: Add code here to send the request to the API
-            //  and get the auction from the response.
+            auction = restClient.get()
+                    .uri("/"+id)
+                    .header("Authorization", "Bearer " + authToken)
+                    .retrieve()
+                    .body(Auction.class);
 
         } catch (RestClientResponseException | ResourceAccessException e) {
             BasicLogger.log(e.getMessage());
