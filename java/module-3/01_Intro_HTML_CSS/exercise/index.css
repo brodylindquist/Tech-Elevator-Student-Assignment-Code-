@@ -1,0 +1,36 @@
+header{
+    text-align: center;
+}
+
+body {
+    font-family:Arial, Helvetica, sans-serif;
+    background-color: purple;
+    color: yellowgreen;
+}
+
+p {
+    color:rgb(227, 44, 209);
+}
+
+h1 {
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 50px;
+}
+
+h2 {
+    border: solid 4px goldenrod;
+    text-decoration-line: underline;
+}
+
+img {
+    border: solid 64px rebeccapurple;
+    width: 128px;
+}
+
+a{
+    color:white;
+}   
+
+blockquote{
+    font-style: italic;
+}
