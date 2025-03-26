@@ -1,10 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>neat form</title>
+    <link rel="stylesheet" href="info.css">
 </head>
 <body>
-    
+    <header>
+        <h2>YOU NAME ME FORM YET I HAVE NONE; PROVIDE TO ME MY DESIRES THAT I MAY GAIN A TRUE FORM</h2><br>
+    </header>
+    <main>
+        <form method="GET" action="/post/i">    
+            <label for="name">Name: </label><br>
+            <input type="text" name="name" id="name" required><br><br>
+            <label for="email">Email: </label><br>
+            <input type="email" name="email" id="email" required><br><br>
+            <label for="date-of-birth">Birthday: </label><br>
+            <input type="date" name="date-of-birth" id="date-of-birth"><br><br>
+            <label for="favorite-color">Favorite Color: </label><br>
+            <input type="color" name="favorite-color" id="favorite-color"><br><br>
+            <label for="lucky-number">Lucky Number: </label><br>
+            <input type="number" name="lucky-number" id="lucky-number"><br><br>
+            <label for="confirmation">Confirm: </label><br>
+            <input type="checkbox" name="confirmation" id="confirmation"><br><br>
+            <input type="submit">
+        </form>
+    </main>
 </body>
 </html>
