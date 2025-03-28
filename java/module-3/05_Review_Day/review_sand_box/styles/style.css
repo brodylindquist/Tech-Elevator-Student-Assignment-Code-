@@ -1,0 +1,74 @@
+.game {
+    border: 3px inset gray;
+    width: 640px;
+    height: 640px;
+    margin-bottom: 10px;
+}
+
+#t3board {
+    height: 360px;
+    width: 360px;
+}
+
+#cfboard {
+    height: 380px;
+    width: 460px;
+    background-color: blue;
+}
+
+#ckrboard {
+    height: 480px;
+    width: 480px;
+}
+
+#ckrboard>.square {
+    height: 60px;
+    width: 60px;
+    border: 1px black inset;
+}
+
+/* THIS MAY BE A JS SOLUTION */
+
+#ckrboard>div:nth-child(odd) {
+    background-color: black;
+}
+
+#ckrboard>div:nth-child(even) {
+    background-color: red;
+}
+
+/* ------------------------- */
+
+#cfboard>.square {
+    height: 60px;
+    width: 60px;
+}
+
+
+
+#cfboard>.square {
+    height: 60px;
+    width: 60px;
+    border-radius: 30px 30px;
+    background-color: aliceblue;
+}
+
+#cfboard>.square:hover {
+    background-image: url("../images/checkerflag.jpg");
+}
+
+#t3board>.square {
+
+    height: 120px;
+    width: 120px;
+    border: green 2px outset;
+
+}
+
+
+
+#t3board>.square:hover {
+
+    background-color: aquamarine;
+
+}
