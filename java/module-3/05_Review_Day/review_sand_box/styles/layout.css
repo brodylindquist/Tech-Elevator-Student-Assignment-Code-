@@ -1,0 +1,16 @@
+#t3board {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+#cfboard {
+    display: grid;
+    grid-template-columns: 
+    1fr 1fr 1fr 1fr 1fr 1fr 1fr ;
+}
+
+#ckrboard {
+    display: grid;
+    grid-template-columns: 
+    1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr ;
+}
