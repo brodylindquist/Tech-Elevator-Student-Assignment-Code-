@@ -1,0 +1,6 @@
+function CashRegister() {
+
+};
+
+
+export { CashRegister };
