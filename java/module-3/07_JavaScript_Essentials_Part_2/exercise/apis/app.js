@@ -1,10 +1,14 @@
+import axios from "axios";
+
+const books = axios.create({baseURL: "https://teapi.netlify.app/api/books"});
+const movies = axios.create({baseURL: "https://teapi.netlify.app/api/movies"})
 
 /**
  * Get all books from the API
  * @returns {Promise} A promise that resolves with an array of book objects
  */
 function getBooks() {
-
+    return books.get().then(response => response.data);
 }
 
 /**
@@ -13,7 +17,7 @@ function getBooks() {
  * @returns {Promise} A promise that resolves with the book object
  */
 function getBookById(id) {
-
+    return books.get("/"+id).then(response => response.data);
 }
 
 /**
@@ -21,7 +25,7 @@ function getBookById(id) {
  * @returns {Promise} A promise that resolves with an array of movie objects
  */
 function getMovies() {
-
+    return movies.get().then(response => response.data);
 }
 
 /**
@@ -30,7 +34,7 @@ function getMovies() {
  * @returns {Promise} A promise that resolves with the movie object
  */
 function getMovieById(id) {
-
+    return movies.get("/"+id).then(response => response.data);
 }
 
 
