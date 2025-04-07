@@ -36,3 +36,45 @@ function displayGroceries() {
     ul.appendChild(li);
   });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  
+  setPageTitle();
+  displayGroceries();
+
+  document.querySelectorAll("li").forEach(item => item.addEventListener("click", event => {
+    const button = event.target;
+    complete(button)
+  }))
+
+  function complete(button){
+    if (!button.classList.contains("completed")){
+      button.classList.add("completed");
+    }
+  }
+
+  document.querySelectorAll("li").forEach(item => item.addEventListener("dblclick", event => {
+    const button = event.target;
+    incomplete(button)
+  }))
+
+  function incomplete(button){
+    if (button.classList.contains("completed")){
+      button.classList.remove("completed");
+    }
+  }
+
+  document.getElementById("toggleAll").addEventListener("click", () => {
+    list = document.querySelectorAll("li");
+    if (!allItemsIncomplete){
+      list.forEach(incomplete);
+      document.getElementById("toggleAll").textContent = "Mark All Complete";
+      alert(document.getElementById("toggleAll").textContent);
+      allItemsIncomplete = true;
+    } else {
+      list.forEach(complete);
+      document.getElementById("toggleAll").textContent = "Mark All Incomplete";
+      allItemsIncomplete = false;
+    }
+  })
+})
