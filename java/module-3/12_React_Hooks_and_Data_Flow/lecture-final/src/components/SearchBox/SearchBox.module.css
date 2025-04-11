@@ -1,0 +1,22 @@
+.search {
+  display: inline-block;
+  border: 1px solid darkgray;
+  border-radius: 10px;
+}
+
+.search-input {
+  border: none;
+  padding: 5px;
+  min-width: 200px;
+  background-color: transparent;
+}
+
+.search-input:focus-visible {
+  outline: none;
+}
+
+.search-button {
+  color: gray;
+  border: none;
+  background-color: transparent;
+}

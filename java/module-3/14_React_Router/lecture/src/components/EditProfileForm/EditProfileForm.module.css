@@ -1,0 +1,46 @@
+.form-control {
+  display: flex;
+  margin-bottom: 1rem;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.form-label {
+  text-align: right;
+  display: inline-block;
+  margin-right: 15px;
+  width: 110px;
+}
+
+.form-input {
+  display: inline-block;
+}
+
+.button-group {
+  margin-left: 130px;
+}
+
+.button-group button:not(:last-child) {
+  margin-right: 15px;
+}
+
+.notifications {
+  margin-bottom: 1rem;
+  max-width: 750px;
+}
+.alert {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-width: 1px;
+  border-style: solid;
+  padding: 0.5rem;
+}
+.alert-error {
+  color: #842029;
+  background-color: #f8d7da;
+  border-color: #f5c2c7;
+}
+.message {
+  margin-right: 1rem;
+}
